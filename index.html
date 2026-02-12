@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Abhijith ❤️ Sadhika</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #fff0f3; --accent: #ff4d6d; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--bg); font-family: 'Quicksand', sans-serif; overflow-x: hidden; }
+        .page-layer { display: none; height: 100vh; width: 100%; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; text-align: center; position: absolute; top: 0; left: 0; }
+        .active { display: flex !important; }
+        .btn { padding: 15px 30px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; background: var(--accent); color: white; margin-top: 20px; font-size: 1.1rem; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .title { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--accent); margin: 10px 0; }
+        .name-heart { width: 280px; height: 240px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-family: 'Dancing Script', cursive; font-size: 1.8rem; animation: pulse 1.5s infinite; clip-path: path('M140 20C140 20 110 0 70 0C30 0 0 30 0 70C0 120 40 160 140 240C240 160 280 120 280 70C280 30 250 0 210 0C170 0 140 20 140 20Z'); }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .clock-container { background: white; padding: 15px; border-radius: 20px; border: 2px solid var(--accent); margin: 15px 0; width: 90%; display: flex; justify-content: space-around; }
+        .time-val { font-size: 1.2rem; font-weight: bold; color: var(--accent); display: block; }
+        .time-label { font-size: 0.6rem; color: #888; }
+        .scratch-box { position: relative; width: 200px; height: 200px; border: 4px solid white; border-radius: 15px; overflow: hidden; margin-bottom: 10px; }
+        canvas { position: absolute; top: 0; left: 0; touch-action: none; }
+        .handwritten { font-family: 'Dancing Script', cursive; font-size: 1.2rem; line-height: 1.5; text-align: left; background: white; padding: 20px; border-left: 5px solid var(--accent); width: 85%; }
+        .particle { position: fixed; pointer-events: none; z-index: 1000; animation: floatUp 2s linear forwards; }
+        @keyframes floatUp { from { transform: translateY(100vh); opacity: 1; } to { transform: translateY(-10vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="page-layer active" id="page0">
+        <div style="width: 180px; height: 250px; background: var(--accent); border-radius: 5px 15px 15px 5px; display: flex; align-items: center; justify-content: center; color: white; border-left: 8px solid #d90429; box-shadow: 10px 10px 20px rgba(0,0,0,0.2);">
+            <h1 style="font-family: 'Dancing Script', cursive;">Our Diary 📖</h1>
+        </div>
+        <button class="btn" onclick="showPage('page1')" style="background:white; color:var(--accent);">Open My Love 💕</button>
+    </div>
+
+    <div class="page-layer" id="page1">
+        <h1 class="title">Will you be my valentine for the rest of our life?</h1>
+        <button class="btn" onclick="celebrateAndNext()">YES! ❤️</button>
+        <button class="btn" id="noBtn" style="background:#bbb;" onmouseover="moveNo()">No</button>
+    </div>
+
+    <div class="page-layer" id="page2">
+        <h1 class="title">thank you for choosing me babee 😚🙃</h1>
+        <div class="name-heart">Abhijith ❣️ Sadhika</div>
+        <button class="btn" onclick="showPage('page3')">Next Page ⮕</button>
+    </div>
+
+    <div class="page-layer" id="page3">
+        <h2 class="title">Tap to reveal...</h2>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div class="btn" style="font-size:0.7rem;" onclick="this.innerHTML='I love you with my whole life 🙃'">🎁</div>
+            <div class="btn" style="font-size:0.7rem;" onclick="this.innerHTML='Thank you for understanding me'">🎁</div>
+            <div class="btn" style="font-size:0.7rem;" onclick="this.innerHTML='Thank you for being by my side 😚'">🎁</div>
+            <div class="btn" style="font-size:0.7rem;" onclick="this.innerHTML='I am sorry for every mistake 🙂'">🎁</div>
+        </div>
+        <button class="btn" onclick="showPage('page4')">Continue ⮕</button>
+    </div>
+
+    <div class="page-layer" id="page4">
+        <h1 class="title">How long you've been mine...</h1>
+        <div class="clock-container" id="clock"></div>
+        <button class="btn" onclick="showPage('page5')">Next Page ⮕</button>
+    </div>
+
+    <div class="page-layer" id="page5">
+        <h1 class="title">Our Moments ✨</h1>
+        <div class="scratch-box"><img src="https://i.postimg.cc/MHtT9hs6/IMG-20260211-141058.jpg" width="200"><canvas id="can1"></canvas></div>
+        <div class="scratch-box"><img src="https://i.postimg.cc/9XNC2rJX/IMG-20260211-141038.jpg" width="200"><canvas id="can2"></canvas></div>
+        <button class="btn" onclick="showPage('page6')">Read My Letter ⮕</button>
+    </div>
+
+    <div class="page-layer" id="page6">
+        <div class="handwritten" id="letterText"></div>
+        <button class="btn" onclick="showPage('page7')">Final Surprise 🎁</button>
+    </div>
+
+    <div class="page-layer" id="page7">
+        <h1 class="title">For My Queen 🌹</h1>
+        <div style="font-size:5rem;" onclick="bloom()">🎁</div>
+        <div id="bouquet" style="display:none; font-size:6rem;">💐🌹</div>
+        <button class="btn" onclick="showPage('page8')">Grand Finale ✨</button>
+    </div>
+
+    <div class="page-layer" id="page8">
+        <h1 class="title" style="font-size:2.5rem;">I love youuuu babeee😚 ummmwahhhhh 💋💋💋</h1>
+        <button class="btn" style="background:#333;" onclick="finish()">Close Journal 🔒</button>
+    </div>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page-layer').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'page4') startClock();
+            if(id === 'page5') { initScratch('can1'); initScratch('can2'); }
+            if(id === 'page6') startTypewriter();
+        }
+
+        function celebrateAndNext() {
+            for(let i=0; i<30; i++) {
+                const p = document.createElement('div'); p.className='particle';
+                p.innerHTML = '❤️'; p.style.left = Math.random()*100+'vw';
+                document.body.appendChild(p);
+            }
+            setTimeout(() => showPage('page2'), 1000);
+        }
+
+        function moveNo() {
+            const b = document.getElementById('noBtn');
+            b.style.position = 'fixed'; b.style.left = Math.random()*80+'vw'; b.style.top = Math.random()*80+'vh';
+        }
+
+        function startClock() {
+            setInterval(() => {
+                const diff = new Date() - new Date("July 12, 2025");
+                const d = Math.floor(diff/86400000);
+                const h = Math.floor((diff/3600000)%24);
+                const m = Math.floor((diff/60000)%60);
+                const s = Math.floor((diff/1000)%60);
+                document.getElementById('clock').innerHTML = `<div>${d}<br>Days</div><div>${h}<br>Hrs</div><div>${m}<br>Mins</div><div>${s}<br>Secs</div>`;
+            }, 1000);
+        }
+
+        function initScratch(id) {
+            const c = document.getElementById(id); const ctx = c.getContext('2d');
+            c.width=200; c.height=200; ctx.fillStyle='#ffb3c1'; ctx.fillRect(0,0,200,200);
+            ctx.globalCompositeOperation = 'destination-out';
+            const draw = (e) => {
+                const r = c.getBoundingClientRect();
+                const x = (e.clientX || e.touches[0].clientX)-r.left;
+                const y = (e.clientY || e.touches[0].clientY)-r.top;
+                ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.fill();
+            };
+            c.addEventListener('touchmove', (e)=>{ e.preventDefault(); draw(e); });
+        }
+
+        function startTypewriter() {
+            const txt = "Ponneh 😚, Nammal koreeh situationsil koodeh poyittund even njn ninneh hurt chythittum ennod shemich nteh koodeh und nteh vaava 🙃 thanks you🤍! Enikk koreeh ishtaan ninneh 😙 love youuu. Ni enteyaahn 💋🤍";
+            let i = 0; const el = document.getElementById('letterText'); el.innerHTML = "";
+            function type() { if(i < txt.length) { el.innerHTML += txt.charAt(i); i++; setTimeout(type, 50); } }
+            type();
+        }
+
+        function bloom() { document.getElementById('bouquet').style.display = 'block'; }
+
+        function finish() {
+            document.body.innerHTML = `<div style="height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#fff0f3; padding:20px;">
+                <h2 style="color:#ff4d6d; font-family:'Dancing Script';">sorry ponneh njn Kaaranam koreeh hurt aayitund I am truly heartly sorry babe 🥺❤️</h2>
+            </div>`;
+        }
+    </script>
+</body>
+</html>
